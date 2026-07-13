@@ -1,6 +1,7 @@
 package com.example.ui.screens.ballPhysics.viewModel.component
 
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.unit.dp
 import com.example.ui.screens.ballPhysics.Ball
@@ -116,6 +117,8 @@ fun createBottlePath(
     height: Float
 ): Path {
 
+    val path = Path()
+
     val centerX = width / 2f
 
     val neckWidth = width * 0.22f
@@ -129,48 +132,47 @@ fun createBottlePath(
 
     val topY = 180f
     val neckBottomY = 420f
-    val bodyTopY = 520f
-    val bottomY = height - 120f
 
-    return Path().apply {
+    val bottomRadius = bodyWidth / 2f
 
-        moveTo(neckLeft, topY)
+    val bottomCenterY =
+        height - bottomRadius + 80f
 
-        lineTo(neckLeft, neckBottomY)
+    val bodyBottomY =
+        bottomCenterY - bottomRadius
 
-        cubicTo(
-            neckLeft,
-            bodyTopY,
-            bodyLeft,
-            bodyTopY,
-            bodyLeft,
-            bodyTopY + 180f
-        )
+    // LEFT NECK
+    path.moveTo(neckLeft, topY)
 
-        lineTo(bodyLeft, bottomY - 180f)
+    // LEFT BODY
+    path.lineTo(neckLeft, neckBottomY)
+    path.lineTo(bodyLeft, neckBottomY)
+    path.lineTo(bodyLeft, bodyBottomY)
 
-        quadraticBezierTo(
-            centerX,
-            bottomY + 120f,
-            bodyRight,
-            bottomY - 180f
-        )
+    // BOTTOM ARC
+    path.arcTo(
+        rect = Rect(
+            left = centerX - bottomRadius,
+            top = bottomCenterY - bottomRadius,
+            right = centerX + bottomRadius,
+            bottom = bottomCenterY + bottomRadius
+        ),
+        startAngleDegrees = 180f,
+        sweepAngleDegrees = -180f,
+        forceMoveTo = false
+    )
 
-        lineTo(bodyRight, bodyTopY + 180f)
+    // RIGHT BODY
+    path.lineTo(bodyRight, neckBottomY)
 
-        cubicTo(
-            bodyRight,
-            bodyTopY,
-            neckRight,
-            bodyTopY,
-            neckRight,
-            neckBottomY
-        )
+    // RIGHT NECK
+    path.lineTo(neckRight, neckBottomY)
+    path.lineTo(neckRight, topY)
 
-        lineTo(neckRight, topY)
+    // TOP
+    path.close()
 
-        close()
-    }
+    return path
 }
 
 
