@@ -44,6 +44,7 @@ kotlin {
         commonMain.dependencies {
 
             implementation(projects.core.network)
+            implementation(projects.core.common)
             implementation(projects.feature.home.domain)
 
             implementation(compose.runtime)

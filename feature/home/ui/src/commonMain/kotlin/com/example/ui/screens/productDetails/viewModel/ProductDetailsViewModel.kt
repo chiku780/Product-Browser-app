@@ -35,11 +35,8 @@ class ProductDetailsViewModel (
     private val _event = MutableSharedFlow<UiEvent>()
     val event = _event.asSharedFlow()
 
-    private val _productScreenEvent = MutableSharedFlow<ProductScreenEvent>()
-    val productScreenEvent = _productScreenEvent.asSharedFlow()
 
     val isInternetOn: Flow<Boolean> = connectivityStatus.isConnected()
-
 
 
     fun onEvents(events: ProductDetailsUiEvents){
